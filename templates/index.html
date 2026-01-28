@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense & Income Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Expense & Income Tracker</h1>
+
+    <div class="container">
+
+        <!-- Income Form -->
+        <div class="card">
+            <h2>Add Income</h2>
+            <form method="POST">
+                <input type="hidden" name="form_type" value="income">
+                <input type="number" name="income_amount" placeholder="Income Amount" required>
+                <input type="text" name="source" placeholder="Source (Salary, Freelance, etc.)" required>
+                <input type="date" name="income_date" required>
+                <button type="submit" class="income-btn">Add Income</button>
+            </form>
+        </div>
+
+        <!-- Expense Form -->
+        <div class="card">
+            <h2>Add Expense</h2>
+            <form method="POST">
+                <input type="hidden" name="form_type" value="expense">
+                <input type="number" name="expense_amount" placeholder="Expense Amount" required>
+                <input type="text" name="category" placeholder="Category (Food, Travel, etc.)" required>
+                <input type="text" name="description" placeholder="Description" required>
+                <input type="date" name="expense_date" required>
+                <button type="submit" class="expense-btn">Add Expense</button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+        <h2>Summary</h2>
+        <p><strong>Total Income:</strong> ₹{{ total_income }}</p>
+        <p><strong>Total Expenses:</strong> ₹{{ total_expense }}</p>
+        <p><strong>Remaining Balance:</strong> ₹{{ balance }}</p>
+    </div>
+
+    <!-- Income Table -->
+    <h2 class="section-title">All Income</h2>
+    <table>
+        <tr>
+            <th>Amount</th>
+            <th>Source</th>
+            <th>Date</th>
+        </tr>
+        {% for inc in incomes %}
+        <tr>
+            <td>₹{{ inc.amount }}</td>
+            <td>{{ inc.source }}</td>
+            <td>{{ inc.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Expense Table -->
+    <h2 class="section-title">All Expenses</h2>
+    <table>
+        <tr>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Date</th>
+        </tr>
+        {% for exp in expenses %}
+        <tr>
+            <td>₹{{ exp.amount }}</td>
+            <td>{{ exp.category }}</td>
+            <td>{{ exp.description }}</td>
+            <td>{{ exp.date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
